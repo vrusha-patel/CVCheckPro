@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block title %}Upload Resume{% endblock %}
+{% block content %}
+<div class="container" style="max-width: 600px;">
+  <div class="card" style="text-align: center;">
+    <h2>Upload Resume</h2>
+    <p>Upload your latest resume for an AI-powered score.</p>
+    <form method="POST" enctype="multipart/form-data" action="{% url 'upload' %}">
+      {% csrf_token %}
+      <div id="dropZone">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" style="color: var(--primary); margin-bottom: 1rem;">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="17 8 12 3 7 8"></polyline>
+          <line x1="12" y1="3" x2="12" y2="15"></line>
+        </svg>
+        <br />
+        Drag & Drop your resume here<br />
+        <span style="font-size: 0.9rem; color: var(--text-muted); font-weight: normal;">Supported formats: PDF, DOCX, TXT</span>
+      </div>
+      <input type="file" accept=".pdf,.docx,.txt" name="resume" id="fileInput" style="display:none;" onchange="updateFileName(this)">
+      <div id="fileNameDisplay" style="margin-bottom: 1rem; color: var(--text); font-weight: 500;"></div>
+      <button type="button" onclick="document.getElementById('fileInput').click()"
+        style="background:var(--secondary); margin-bottom: 1rem; width: 100%;">Browse Files</button>
+      <button type="submit" style="width: 100%;">Analyze Resume</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  const dropZone = document.getElementById('dropZone');
+  const fileInput = document.getElementById('fileInput');
+  const fileNameDisplay = document.getElementById('fileNameDisplay');
+
+  function updateFileName(input) {
+    if (input.files && input.files[0]) {
+      fileNameDisplay.textContent = 'Selected: ' + input.files[0].name;
+    } else {
+      fileNameDisplay.textContent = '';
+    }
+  }
+
+  dropZone.addEventListener('dragover', e => {
+    e.preventDefault();
+    dropZone.classList.add('dragover');
+  });
+  dropZone.addEventListener('dragleave', e => {
+    e.preventDefault();
+    dropZone.classList.remove('dragover');
+  });
+  dropZone.addEventListener('click', e => {
+    fileInput.click();
+  });
+  dropZone.addEventListener('drop', e => {
+    e.preventDefault();
+    dropZone.classList.remove('dragover');
+    if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+      fileInput.files = e.dataTransfer.files;
+      updateFileName(fileInput);
+    }
+  });
+</script>
+{% endblock %}

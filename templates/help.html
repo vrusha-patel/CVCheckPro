@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}Help & FAQ{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="card">
+    <h2>Help & FAQ</h2>
+    <p>Got questions? We're here to help you get the most out of CVCheckPro.</p>
+
+    <h3 style="margin-top: 2rem;">Frequently Asked Questions</h3>
+
+    <div class="faq-box">
+      <p class="faq-q">Q: What file types are supported?</p>
+      <p class="faq-a">A: We currently support PDF, DOCX, and plain TXT files. For best
+        results, we highly recommend uploading your resume as a standard PDF document to preserve formatting.</p>
+    </div>
+
+    <div class="faq-box">
+      <p class="faq-q">Q: Is my data secure?</p>
+      <p class="faq-a">A: Yes, absolutely. Your privacy and data security are our top
+        priorities. Resumes are processed securely in our isolated cloud environment. Once the analysis is complete,
+        your documents are immediately deleted from our active servers. We never sell your personal data.</p>
+    </div>
+
+    <div class="faq-box">
+      <p class="faq-q">Q: How does the scoring system work?</p>
+      <p class="faq-a">A: Our AI evaluates your resume based on several key metrics:
+        Keyword Density (matching industry standards), Formatting (identifying structure errors), Action Verbs, and
+        Quantifiable Impact (how well you use metrics to describe your achievements).</p>
+    </div>
+
+    <div class="faq-box">
+      <p class="faq-q">Q: Why is my ATS score low?</p>
+      <p class="faq-a">A: Applicant Tracking Systems rely on clear, highly-structured
+        data. If you use custom fonts, non-standard headings, graphics, or complex columns, the ATS may fail to parse
+        your text. Keep your layout clean and stick to standard section headers (e.g., "Experience", "Education").</p>
+    </div>
+
+    <h3 style="margin-top: 2rem;">Need more support?</h3>
+    <p>If you can't find the answer you're looking for, feel free to reach out to our dedicated support team.</p>
+    <br />
+    <a href="{% url 'contact' %}" class="btn">Contact Us</a>
+    <a href="{% url 'index' %}" class="btn" style="background:var(--secondary); margin-left:10px;">Back to Home</a>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,67 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CVCheckPro - {% block title %}Home{% endblock %}</title>
+  <!-- Google Fonts for Modern Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+  <!-- Dynamic Background Elements -->
+  <div class="bg-shape shape1"></div>
+  <div class="bg-shape shape2"></div>
+
+  <nav class="glass-nav">
+    <div class="logo"><a href="{% url 'index' %}">CVCheckPro</a></div>
+    <div class="nav_bar">
+      <a href="{% url 'index' %}">Home</a>
+      <a href="{% url 'upload' %}">Upload</a>
+      <a href="{% url 'results' %}">Results</a>
+      <a href="{% url 'about' %}">About</a>
+      <a href="{% url 'help' %}">Help</a>
+      <a href="{% url 'contact' %}">Contact</a>
+
+      <div class="user-account-dropdown">
+        <button class="user-icon-btn" id="userAccountBtn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          Account
+        </button>
+        <div class="dropdown-content" id="userDropdownContent">
+          {% if request.session.user_id %}
+            <a href="{% url 'dashboard' %}">View Past Activities</a>
+          {% else %}
+            <a href="{% url 'login' %}">Login</a>
+            <a href="{% url 'signup' %}">Signup</a>
+          {% endif %}
+        </div>
+      </div>
+      {% if request.session.user_id %}
+        <a href="{% url 'logout' %}" class="btn-logout" style="padding: 0.5rem 1.25rem; border-radius: 99px; text-decoration: none; color: white;">Logout</a>
+      {% endif %}
+    </div>
+  </nav>
+
+  <main>
+    {% if messages %}
+    <div class="messages" style="max-width: 900px; margin: 1rem auto; padding: 0 1.5rem;">
+      {% for message in messages %}
+      <div class="alert {{ message.tags }}">
+        {{ message }}
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+    {% block content %}
+    {% endblock %}
+  </main>
+  <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

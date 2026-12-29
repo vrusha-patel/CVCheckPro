@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Analysis Results{% endblock %}
+{% block content %}
+<div class="container">
+  <h2 style="text-align: center; margin-bottom: 1.5rem;">Resume Analysis Results</h2>
+  <div class="card" style="text-align: center;">
+    <div style="font-size: 4rem; font-weight: 800; color: var(--primary); margin-bottom: 1rem;">{{ analysis.score }}%</div>
+    <div style="margin-bottom: 2rem;">
+      <h3 style="margin-bottom: 0.5rem; font-size: 1.2rem;">Keywords & Skills Found</h3>
+      <p style="color: var(--text-main); font-weight: 600;">
+        {% if analysis.skills %}
+          {{ analysis.skills|join:", " }}
+        {% else %}
+          None matching standard skills list.
+        {% endif %}
+      </p>
+    </div>
+    {% if analysis.entities %}
+    <div style="margin-bottom: 2rem;">
+      <h3 style="margin-bottom: 0.5rem; font-size: 1.2rem;">Extracted Entities</h3>
+      <p style="color: var(--text-main); font-weight: 600;">
+        {{ analysis.entities|join:", " }}
+      </p>
+    </div>
+    {% endif %}
+    <div>
+      <h3 style="margin-bottom: 0.5rem; font-size: 1.2rem;">Suggestions & Feedback</h3>
+      <ul style="color: var(--danger); font-weight: 500; text-align: left; display: inline-block;">
+        {% for tip in analysis.feedback %}
+          <li style="margin-bottom: 0.5rem;">{{ tip }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    <br>
+    <a href="{% url 'upload' %}" class="btn" style="margin-top: 1rem;">Upload Another</a>
+    <a href="{% url 'dashboard' %}" class="btn" style="margin-top: 1rem; margin-left:1rem; background: var(--secondary);">Go to Dashboard</a>
+  </div>
+</div>
+{% endblock %}

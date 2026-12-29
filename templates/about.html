@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}About Us{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="card">
+    <h2>About CVCheckPro</h2>
+    <p>Welcome to <strong>CVCheckPro</strong>, your ultimate destination for career advancement. We believe that a
+      powerful resume is the key to unlocking your true professional potential.</p>
+
+    <h3>Our Mission</h3>
+    <p>Our mission is to help job seekers, graduates, and seasoned professionals craft compelling, ATS-friendly
+      resumes that stand out to recruiters in today's highly competitive job market. We empower you with precise
+      analytics, actionable feedback, and AI-driven insights to transform your CV into an interview-winning
+      masterpiece.</p>
+
+    <h3>Why Choose Us?</h3>
+    <ul style="margin-bottom: 1.5rem; padding-left: 1.5rem; color: var(--text-muted); line-height: 1.8;">
+      <li style="margin-bottom: 0.5rem;"><strong style="color:var(--text-main);">Advanced ATS Check:</strong> Ensure
+        your resume easily passes through
+        the Applicant Tracking Systems used by top companies.</li>
+      <li style="margin-bottom: 0.5rem;"><strong style="color:var(--text-main);">Keyword Optimization:</strong> Discover
+        missing skills and
+        industry-specific keywords to align perfectly with job descriptions.</li>
+      <li style="margin-bottom: 0.5rem;"><strong style="color:var(--text-main);">Readability & Impact:</strong> Improve
+        sentence structure, eliminate
+        passive voice, and emphasize your measurable achievements.</li>
+    </ul>
+
+    <h3>The Technology behind CVCheckPro</h3>
+    <p>CVCheckPro uses state-of-the-art Natural Language Processing (NLP) models to scan your uploaded document. We
+      cross-reference your skills, experience, and format against a vast database of successful resumes to deliver an
+      accurate, personalized score.</p>
+    <br />
+    <a href="{% url 'index' %}" class="btn">Back to Home</a>
+  </div>
+</div>
+{% endblock %}

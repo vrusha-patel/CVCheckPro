@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<div class="hero-section">
+  <div class="hero-content">
+    <div class="hero-text">
+      <h1>Elevate Your Career with <span class="highlight">CVCheckPro</span></h1>
+      <p class="hero-subtitle">Harness the power of AI to analyze, improve, and perfect your resume. Get actionable insights to land your dream job.</p>
+      <div class="hero-buttons">
+        <a href="{% url 'upload' %}" class="btn btn-primary btn-large">Scan My Resume</a>
+        <a href="#how-it-works" class="btn btn-secondary btn-large">Learn More</a>
+      </div>
+    </div>
+    <div class="hero-image-container">
+      <img src="{% static 'img/hero.png' %}" alt="AI Resume Analysis" class="hero-image" />
+    </div>
+  </div>
+</div>
+
+<section class="features-section" id="features">
+  <div class="container">
+    <h2 class="section-title">Why Choose CVCheckPro?</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">✨</div>
+        <h3>AI-Powered Insights</h3>
+        <p>Our advanced NLP models scan your resume to find missing keywords and optimize it for Applicant Tracking Systems (ATS).</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🚀</div>
+        <h3>Instant Results</h3>
+        <p>Get a comprehensive score and detailed feedback in seconds. No more waiting or guessing what to fix.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <h3>Private & Secure</h3>
+        <p>Your documents and data are encrypted and safely stored. We respect your privacy in every step of the process.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how-it-works-section" id="how-it-works">
+  <div class="container">
+    <h2 class="section-title">How It Works</h2>
+    <div class="timeline">
+      <div class="timeline-step">
+        <div class="step-number">1</div>
+        <div class="step-content">
+          <h3>Upload Resume</h3>
+          <p>Drag and drop your PDF or DOCX file. Our secure platform instantly pre-processes your document.</p>
+        </div>
+      </div>
+      <div class="timeline-step">
+        <div class="step-number">2</div>
+        <div class="step-content">
+          <h3>AI Analysis</h3>
+          <p>The NLP model extracts skills, experiences, and format, comparing them against industry standards.</p>
+        </div>
+      </div>
+      <div class="timeline-step">
+        <div class="step-number">3</div>
+        <div class="step-content">
+          <h3>Get Feedback</h3>
+          <p>Receive an ATS compatibility score along with personalized tips to enhance your resume's impact.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container cta-container">
+    <div class="cta-card">
+      <h2>Ready to Land Your Dream Job?</h2>
+      <p>Join thousands of professionals who have already improved their resumes with CVCheckPro.</p>
+      <a href="{% url 'upload' %}" class="btn btn-primary btn-large cta-btn">Get Started Now</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<div class="container" style="max-width: 900px;">
+  <h2 style="text-align: center; margin-bottom: 0.5rem;">Welcome back, {{ first_name|default:"User" }}</h2>
+  <p style="text-align: center; color: var(--text-muted); margin-bottom: 2rem;">Here is your resume analysis history.</p>
+
+  {% if has_history %}
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+    <!-- Score Over Time Chart -->
+    <div class="card" style="padding: 1.5rem;">
+      <h3 style="margin-bottom: 1rem; font-size: 1.1rem; color: var(--primary);">Score Progress</h3>
+      <canvas id="scoreChart" width="400" height="250"></canvas>
+    </div>
+    
+    <!-- Latest Metrics -->
+    <div class="card" style="padding: 1.5rem; text-align: center; display: flex; flex-direction: column; justify-content: center;">
+      <h3 style="margin-bottom: 1rem; font-size: 1.1rem; color: var(--primary);">Current Latest Score</h3>
+      <div style="font-size: 5rem; font-weight: 800; color: var(--secondary);">{{ latest_score }}%</div>
+      <p style="margin-top: 1rem; color: var(--text-muted);">Keep optimizing keywords to increase it!</p>
+    </div>
+  </div>
+
+  <div class="card" style="padding: 1.5rem;">
+    <h3 style="margin-bottom: 1rem; font-size: 1.1rem; color: var(--primary);">History & Feedback</h3>
+    <table style="width: 100%; border-collapse: collapse; text-align: left;">
+      <thead>
+        <tr style="border-bottom: 2px solid var(--border); color: var(--text-muted);">
+          <th style="padding: 0.75rem;">Date</th>
+          <th style="padding: 0.75rem;">File</th>
+          <th style="padding: 0.75rem;">Score</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for info in history reversed %}
+        <tr style="border-bottom: 1px solid var(--border);">
+          <td style="padding: 0.75rem;">{{ info.created_at|date:"M d, Y H:i" }}</td>
+          <td style="padding: 0.75rem; font-weight: 500;">{{ info.filename }}</td>
+          <td style="padding: 0.75rem;">
+            <span style="background: var(--primary); color: white; padding: 0.2rem 0.5rem; border-radius: 99px; font-size: 0.8rem;">
+              {{ info.score }}%
+            </span>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {{ labels|json_script:"chart-labels" }}
+  {{ scores|json_script:"chart-scores" }}
+  <script>
+    const labelsData = JSON.parse(document.getElementById('chart-labels').textContent);
+    const scoresData = JSON.parse(document.getElementById('chart-scores').textContent);
+    const ctx = document.getElementById('scoreChart').getContext('2d');
+    
+    // Gradient styling
+    let gradient = ctx.createLinearGradient(0, 0, 0, 400);
+    gradient.addColorStop(0, 'rgba(79, 70, 229, 0.5)'); // var(--primary) opaque
+    gradient.addColorStop(1, 'rgba(79, 70, 229, 0.0)');
+    
+    new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: labelsData,
+        datasets: [{
+          label: 'Resume Score (%)',
+          data: scoresData,
+          borderColor: '#4f46e5',
+          backgroundColor: gradient,
+          borderWidth: 3,
+          tension: 0.4,
+          fill: true,
+          pointBackgroundColor: '#ec4899', // var(--secondary)
+          pointBorderColor: '#fff',
+          pointBorderWidth: 2,
+          pointRadius: 5,
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { display: false }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            max: 100,
+            grid: {
+              color: 'rgba(0,0,0,0.05)',
+              drawBorder: false,
+            }
+          },
+          x: {
+            grid: { display: false, drawBorder: false }
+          }
+        }
+      }
+    });
+  </script>
+  {% else %}
+  <div class="card" style="text-align: center; padding: 4rem 2rem;">
+    <div style="margin-bottom: 1.5rem; color: var(--primary);">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="12" y1="18" x2="12" y2="12"></line>
+            <line x1="9" y1="15" x2="15" y2="15"></line>
+        </svg>
+    </div>
+    <h3 style="margin-bottom: 1rem; font-size: 1.5rem;">No Resumes Analyzed Yet</h3>
+    <p style="color: var(--text-muted); margin-bottom: 2rem;">Upload your first resume to start tracking your progress!</p>
+    <a href="{% url 'upload' %}" class="btn" style="display: inline-block;">Upload a Resume</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
