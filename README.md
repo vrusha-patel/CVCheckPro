@@ -1,81 +1,140 @@
 # CVCheckPro
 
-A Django web application for analyzing and scoring resumes (`.pdf`, `.docx`, `.txt`) using NLP (`spaCy`) and machine learning (`scikit-learn`), with user accounts, email OTP verification, and an analysis history dashboard.
+CVCheckPro is a Django-based web application that analyzes and scores resumes in PDF, DOCX, and TXT formats using Natural Language Processing (NLP) and Machine Learning.
+
+The application uses spaCy for skill and named entity extraction and a trained Scikit-learn model for resume scoring. It also provides user authentication, email OTP verification, feedback suggestions, and an analysis history dashboard.
 
 ## Features
 
-- **Resume Upload & Parsing:** Supports PDF (`PyPDF2`), DOCX (`python-docx`), and TXT files.
-- **Skill & Entity Extraction:** Detects common technical/soft skills and extracts named entities (`ORG`, `PERSON`, `GPE`) with `spaCy` (`en_core_web_sm`).
-- **Scoring & Feedback:** Predicts a resume score (0–100) using a trained `RandomForestRegressor` pipeline (`core/resume_scorer.joblib`) with rule-based fallback scoring and actionable suggestions.
-- **Dashboard & History:** Tracks past resume scores over time per user account.
-- **Auth & Verification:** Signup with OTP verification, login, password reset flow, and contact form.
+- **Resume Upload and Parsing:** Upload and extract text from PDF (`PyPDF2`), DOCX (`python-docx`), and TXT resume files.
+- **Skill and Entity Extraction:** Identifies common technical and soft skills and extracts named entities such as organizations (`ORG`), people (`PERSON`), and geographical locations (`GPE`) using spaCy's `en_core_web_sm` model.
+- **Resume Scoring and Feedback:** Generates a resume score between 0 and 100 using a trained `RandomForestRegressor` pipeline. If model-based scoring is unavailable, the application uses rule-based fallback scoring and provides suggestions for improvement.
+- **Dashboard and Analysis History:** Allows users to view previous resume analyses and track their scores over time.
+- **User Authentication and Verification:** Includes user registration with OTP verification, login, password reset functionality, and a contact form.
 
 ## Tech Stack
 
-- **Backend:** Django 4.2, SQLite
-- **NLP & ML:** spaCy, scikit-learn, pandas, numpy, joblib
-- **Document Parsing:** PyPDF2, python-docx
-- **Frontend:** HTML, CSS, JavaScript
+| Category | Technologies |
+|---|---|
+| Backend | Python, Django 4.2 |
+| Database | SQLite |
+| NLP | spaCy |
+| Machine Learning | scikit-learn, RandomForestRegressor |
+| Data Processing | pandas, NumPy |
+| Model Persistence | joblib |
+| Document Parsing | PyPDF2, python-docx |
+| Frontend | HTML, CSS, JavaScript |
 
 ## Getting Started
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/vrusha-patel/CVCheckPro.git
-   cd CVCheckPro
-   ```
+### 1. Clone the repository
 
-2. **Create a virtual environment & install dependencies**
-   ```bash
-   python -m venv .venv
-   # Windows PowerShell
-   .venv\Scripts\Activate.ps1
-   # macOS / Linux
-   source .venv/bin/activate
+```bash
+git clone https://github.com/vrusha-patel/CVCheckPro.git
+cd CVCheckPro
+```
 
-   pip install -r requirements.txt
-   python -m spacy download en_core_web_sm
-   ```
+### 2. Create and activate a virtual environment
 
-3. **Run database migrations**
-   ```bash
-   python manage.py migrate
-   ```
+**Windows (PowerShell):**
 
-4. **Start the development server**
-   ```bash
-   python manage.py runserver
-   ```
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+```
 
-   Open http://127.0.0.1:8000/ in your browser.
+**macOS / Linux:**
 
-## Environment Variables (Optional)
+```bash
+python -m venv .venv
+source .venv/bin/activate
+```
 
-By default, emails (signup/reset OTPs) print to the terminal using Django's console email backend. To send real emails via Gmail SMTP, set these environment variables (see `.env.example`):
+### 3. Install dependencies
 
-- `DJANGO_SECRET_KEY` — custom Django secret key
-- `DJANGO_DEBUG` — `True` or `False` (defaults to `True`)
-- `EMAIL_HOST` — defaults to `smtp.gmail.com`
-- `EMAIL_PORT` — defaults to `587`
-- `EMAIL_USE_TLS` — defaults to `True`
-- `EMAIL_HOST_USER` — your Gmail address
-- `EMAIL_HOST_PASSWORD` — your 16-character Gmail App Password
+```bash
+pip install -r requirements.txt
+```
 
-## Retraining / Evaluating the Model
+Download the required spaCy language model:
+
+```bash
+python -m spacy download en_core_web_sm
+```
+
+### 4. Run database migrations
+
+```bash
+python manage.py migrate
+```
+
+### 5. Start the development server
+
+```bash
+python manage.py runserver
+```
+
+Open the application in your browser:
+
+`http://127.0.0.1:8000/`
+
+## Environment Variables
+
+By default, the application uses Django's console email backend, which prints email content, including signup and password-reset OTPs, in the terminal.
+
+To configure Gmail SMTP for sending real emails, set the following environment variables. Refer to `.env.example` for the configuration format.
+
+| Variable | Description |
+|---|---|
+| `DJANGO_SECRET_KEY` | Custom Django secret key |
+| `DJANGO_DEBUG` | Enables or disables debug mode (defaults to `True`) |
+| `EMAIL_HOST` | SMTP server hostname (defaults to `smtp.gmail.com`) |
+| `EMAIL_PORT` | SMTP server port (defaults to `587`) |
+| `EMAIL_USE_TLS` | Enables TLS (defaults to `True`) |
+| `EMAIL_HOST_USER` | Gmail email address |
+| `EMAIL_HOST_PASSWORD` | Gmail App Password |
+
+**Security Note:** Do not commit actual secret keys, email passwords, or other sensitive credentials to the repository.
+
+## Retraining and Evaluating the Model
+
+The model can be retrained and evaluated using the following scripts:
+
+**Train the model:**
 
 ```bash
 python core/train_model.py
+```
+
+**Evaluate the model:**
+
+```bash
 python core/evaluate.py
 ```
 
+The trained model pipeline is stored at:
+
+`core/resume_scorer.joblib`
+
 ## Project Structure
 
-```
+```text
 CVCheckPro/
-├── config/          # Django project settings & root URLs
-├── core/            # Models, views, URLs, ML training & dataset
-├── static/          # CSS, JS, and images
+├── config/          # Django project settings and root URLs
+├── core/            # Application logic, models, views, URLs,
+│                    # ML training scripts, and dataset
+├── static/          # CSS, JavaScript, and images
 ├── templates/       # HTML templates
-├── manage.py
-└── requirements.txt
+├── manage.py        # Django management utility
+└── requirements.txt # Project dependencies
 ```
+
+## Limitations
+
+- The generated resume score is an indicative assessment and does not guarantee ATS selection or recruitment.
+- Skill and entity extraction depends on the resume text and the capabilities of the NLP model.
+- Resume analysis results may vary depending on document formatting and the information provided.
+
+## Project Goal
+
+The goal of CVCheckPro is to provide an accessible resume analysis tool that combines NLP and Machine Learning to help users understand their resumes and identify potential areas for improvement.
